@@ -1,0 +1,86 @@
+@localBaseUrl = http://localhost:8000
+@proxyServerBaseUrl = https://shop.treninet.co.id
+@proxyToken = REPLACE_WITH_PROXY_SECRET_TOKEN
+@posApiBaseUrl = https://apicloud.posindonesia.co.id/
+@posBasicAuth = REPLACE_WITH_BASE64_CONSUMER_COLON_SECRET
+@shipperZipcode = 40115
+@receiverZipcode = 23895
+
+### 1) Test endpoint quote ongkir di project ini (melewati PosHelper -> proxy)
+POST {{localBaseUrl}}/api/shipping/pos/quote
+Content-Type: application/json
+Accept: application/json
+
+{
+  "postal_code": "{{receiverZipcode}}",
+  "items": [
+    {
+      "product_id": null,
+      "qty": 1,
+      "price": 120000
+    }
+  ]
+}
+
+### 2) Debug proxy langsung: minta access token POS via proxy server
+POST {{proxyServerBaseUrl}}/api/proxy-to-api
+Content-Type: application/json
+Accept: application/json
+X-Proxy-Token: {{proxyToken}}
+
+{
+  "target_url": "{{posApiBaseUrl}}oauth2/token",
+  "method": "POST",
+  "headers": [
+    "Authorization: Basic {{posBasicAuth}}",
+    "Content-Type: application/x-www-form-urlencoded",
+    "Accept: application/json"
+  ],
+  "payload": {
+    "grant_type": "client_credentials"
+  }
+}
+
+> {%
+client.test("POS token tersedia", function() {
+  client.assert(response.status === 200, "status bukan 200");
+  client.assert(response.body.access_token, "access_token tidak ada");
+});
+client.global.set("posAccessToken", response.body.access_token);
+%}
+
+### 3) Debug proxy langsung: hit endpoint getFee POS via proxy server
+POST {{proxyServerBaseUrl}}/api/proxy-to-api
+Content-Type: application/json
+Accept: application/json
+X-Proxy-Token: {{proxyToken}}
+
+{
+  "target_url": "{{posApiBaseUrl}}UtilityNew/1.0.1/getFee",
+  "method": "POST",
+  "headers": [
+    "Authorization: Bearer {{posAccessToken}}",
+    "X-POS-USER: treninet",
+    "X-POS-PASSWORD: treninet0S!",
+    "Content-Type: application/json",
+    "Accept: application/json"
+  ],
+  "payload": {
+    "customerid": "DAGTRENINET03401A",
+    "desttypeid": "1",
+    "itemtypeid": "1",
+    "shipperzipcode": "{{shipperZipcode}}",
+    "receiverzipcode": "{{receiverZipcode}}",
+    "weight": 500,
+    "length": 10,
+    "width": 10,
+    "height": 10,
+    "diameter": 0,
+    "valuegoods": 120000
+  }
+}
+
+### Catatan
+# 1. Isi @proxyToken dengan value yang sama dengan PROXY_SECRET_TOKEN di server proxy.
+# 2. Isi @posBasicAuth dengan base64 dari POS_V2_CONSUMER:POS_V2_SECRET.
+# 3. Jika request nomor 1 gagal, jalankan request nomor 2 dan 3 untuk isolasi masalah di proxy atau POS API.

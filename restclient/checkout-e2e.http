@@ -1,0 +1,124 @@
+@localBaseUrl = http://localhost:8000
+@postalCode = 23895
+@customerName = Customer Test
+@customerPhone = 081234567890
+@email = customer.test@example.com
+@street = Jl. Test No. 57
+@city = Banda Aceh
+@province = Aceh
+
+### 1) Quote ongkir POS (akan lewat PosHelper -> proxy)
+POST {{localBaseUrl}}/api/shipping/pos/quote
+Content-Type: application/json
+Accept: application/json
+
+{
+  "postal_code": "{{postalCode}}",
+  "items": [
+    {
+      "product_id": null,
+      "qty": 1,
+      "price": 120000
+    },
+    {
+      "product_id": null,
+      "qty": 2,
+      "price": 55000
+    }
+  ]
+}
+
+> {%
+client.test("Quote ongkir sukses", function() {
+  client.assert(response.status === 200, "status bukan 200");
+  client.assert(response.body.quote_token, "quote_token tidak ada");
+  client.assert(response.body.options && response.body.options.length > 0, "opsi ongkir kosong");
+});
+
+const firstOption = response.body.options[0];
+client.global.set("quoteToken", response.body.quote_token);
+client.global.set("serviceCode", firstOption.service_code);
+client.global.set("shippingCost", firstOption.cost);
+%}
+
+### 2) Checkout guest customer pakai quote_token dari request 1
+POST {{localBaseUrl}}/api/checkout
+Content-Type: application/json
+Accept: application/json
+
+{
+  "customer": {
+    "name": "{{customerName}}",
+    "phone": "{{customerPhone}}",
+    "email": "{{email}}",
+    "address": "{{street}}",
+    "city": "{{city}}",
+    "province": "{{province}}",
+    "postal_code": "{{postalCode}}",
+    "notes": "Checkout API test via Rest Client"
+  },
+  "payment_method": "xendit_invoice",
+  "shipping": {
+    "quote_token": "{{quoteToken}}",
+    "service_code": "{{serviceCode}}",
+    "cost": {{shippingCost}}
+  },
+  "items": [
+    {
+      "product_id": null,
+      "name": "Produk A",
+      "price": 120000,
+      "qty": 1,
+      "thumbnail": null
+    },
+    {
+      "product_id": null,
+      "name": "Produk B",
+      "price": 55000,
+      "qty": 2,
+      "thumbnail": null
+    }
+  ]
+}
+
+> {%
+client.test("Checkout sukses", function() {
+  client.assert(response.status === 200, "status bukan 200");
+  client.assert(response.body.order_number, "order_number tidak ada");
+  client.assert(response.body.invoice_url, "invoice_url tidak ada");
+});
+%}
+
+### 3) (Opsional) Uji gagal: pakai service_code salah
+POST {{localBaseUrl}}/api/checkout
+Content-Type: application/json
+Accept: application/json
+
+{
+  "customer": {
+    "name": "{{customerName}}",
+    "phone": "{{customerPhone}}",
+    "email": "{{email}}",
+    "address": "{{street}}",
+    "city": "{{city}}",
+    "province": "{{province}}",
+    "postal_code": "{{postalCode}}"
+  },
+  "payment_method": "xendit_invoice",
+  "shipping": {
+    "quote_token": "{{quoteToken}}",
+    "service_code": "SERVICE_TIDAK_VALID"
+  },
+  "items": [
+    {
+      "name": "Produk A",
+      "price": 120000,
+      "qty": 1
+    }
+  ]
+}
+
+### Catatan
+# 1. Request 1 harus dijalankan dulu supaya quoteToken/serviceCode terisi otomatis.
+# 2. Jika request 2 gagal dengan pesan XENDIT_SECRET_KEY belum diisi, isi env XENDIT_SECRET_KEY dulu.
+# 3. Jika request 1 gagal, periksa env POS_PROXY_* dan koneksi ke proxy server.
