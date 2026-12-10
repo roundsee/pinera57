@@ -239,8 +239,8 @@
 
   <main class="container">
     <section class="hero">
-      <h1>Produk Aktif Dari Database</h1>
-      <p class="sub">Daftar di bawah ini otomatis mengambil data produk yang aktif di database. Jika produk di admin diubah, halaman ini ikut berubah.</p>
+      <h1>List Produk</h1>
+      
     </section>
 
     <section class="mini-cart" aria-label="Ringkasan keranjang">
