@@ -504,7 +504,7 @@ body{font-family:'Poppins',sans-serif;background:var(--cream);color:var(--dark);
     <button class="btn-cart" onclick="toggleCart()">
       🛒 Keranjang <span class="cart-badge" id="cart-badge">0</span>
     </button>
-    <a href="/produk" class="nav-cta">Beli Sekarang</a>
+    <a href="https://wa.me/62881080577782?text=Saya%20mau%20beli%20PINERA57%2C%20bagaimana%20caranya%20%3F" target="_blank" rel="noopener" class="nav-cta">Beli Sekarang</a>
   </div>
 </nav>
 
@@ -517,7 +517,7 @@ body{font-family:'Poppins',sans-serif;background:var(--cream);color:var(--dark);
     <h1>Jaga Jantung &<br><span class="highlight">Peredaran Darah</span><br>dengan Pinera 57</h1>
     <p>Kombinasi eksklusif <strong style="color:var(--orange-300);font-weight:600;">Omega-3 (EPA &amp; DHA)</strong> dan <strong style="color:var(--orange-300);font-weight:600;">Ekstrak Pinus Merah Korea</strong>. Formula herbal 500 mg untuk mengontrol kolesterol, tekanan darah, dan menjaga stamina harian.</p>
     <div class="hero-actions">
-      <a href="/produk" class="btn-primary">Beli Sekarang →</a>
+      <a href="https://wa.me/62881080577782?text=Saya%20mau%20beli%20PINERA57%2C%20bagaimana%20caranya%20%3F" target="_blank" rel="noopener" class="btn-primary">Beli Sekarang →</a>
       <a href="#manfaat" class="btn-outline-w">Lihat Manfaat</a>
     </div>
     <div class="hero-trust">
@@ -1048,9 +1048,16 @@ function addToCart(name,price,productId){
   showToast('✅ Produk ditambahkan ke keranjang');
 }
 
+const WA_NUMBER='62881080577782';
+const WA_MESSAGE='Saya mau beli PINERA57, bagaimana caranya ?';
+
+function beliSekarang(){
+  const url='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(WA_MESSAGE);
+  window.open(url,'_blank','noopener');
+}
+
 function buyNow(name,price){
-  addToCart(name,price);
-  setTimeout(()=>toggleCart(),350);
+  beliSekarang();
 }
 
 function changeQty(i,delta){
@@ -1395,6 +1402,109 @@ autoOpenCheckoutFromPath();
 if(window.location.hash==='#produk'){
   window.location.replace('/produk');
 }
+
+<script>
+(function(){
+  const cfg = window.__SITE_CONFIG__;
+  if (!cfg || typeof cfg !== 'object' || !Object.keys(cfg).length) return;
+
+  const q = (s, root) => (root || document).querySelector(s);
+  const qa = (s, root) => Array.from((root || document).querySelectorAll(s));
+  const setText = (s, v) => { if (v == null) return; const el = q(s); if (el) el.textContent = v; };
+  const setImg = (s, v) => { if (!v) return; qa(s).forEach(el => { el.src = v; }); };
+
+  const hero = cfg.hero || {};
+  if (hero.badge != null) setText('.hero-badge', hero.badge);
+  const h1 = q('.hero-content h1');
+  if (h1 && (hero.line1 || hero.highlight || hero.line3)) {
+    h1.textContent = '';
+    const hl = document.createElement('span');
+    hl.className = 'highlight';
+    hl.textContent = hero.highlight || '';
+    h1.append(hero.line1 || '', document.createElement('br'), hl, document.createElement('br'), hero.line3 || '');
+  }
+  if (hero.sub) setText('.hero-content > p', hero.sub);
+  const heroCtas = qa('.hero-actions a');
+  if (hero.cta1 && heroCtas[0]) heroCtas[0].textContent = hero.cta1;
+  if (hero.cta2 && heroCtas[1]) heroCtas[1].textContent = hero.cta2;
+  if (hero.image) setImg('.hero-visual img', hero.image);
+
+  if (Array.isArray(cfg.ticker)) {
+    const bar = q('.ticker-bar');
+    if (bar) {
+      bar.textContent = '';
+      cfg.ticker.forEach(t => {
+        const chip = document.createElement('div');
+        chip.className = 'ticker-chip';
+        const icon = document.createElement('span');
+        icon.textContent = t.icon || '';
+        chip.append(icon, document.createTextNode(' ' + (t.text || '')));
+        bar.appendChild(chip);
+      });
+    }
+  }
+
+  if (Array.isArray(cfg.trust)) {
+    const trust = q('.hero-trust');
+    if (trust) {
+      trust.textContent = '';
+      cfg.trust.forEach(t => {
+        const item = document.createElement('div');
+        item.className = 'trust-item';
+        const icon = document.createElement('div');
+        icon.className = 'trust-icon';
+        icon.textContent = t.icon || '';
+        const body = document.createElement('div');
+        body.append(document.createTextNode(t.title || ''));
+        body.appendChild(document.createElement('br'));
+        const sub = document.createElement('span');
+        sub.style.color = 'rgba(255,255,255,0.45)';
+        sub.style.fontSize = '0.75rem';
+        sub.textContent = t.sub || '';
+        body.appendChild(sub);
+        item.append(icon, body);
+        trust.appendChild(item);
+      });
+    }
+  }
+
+  const detail = cfg.detail || {};
+  if (detail.image) setImg('.produk-split-img img', detail.image);
+  if (detail.title) setText('.produk-split-content > .section-title', detail.title);
+  if (detail.desc) setText('.produk-split-content > .section-sub', detail.desc);
+
+  const cta = cfg.cta || {};
+  const ctaH2 = q('.cta-section h2');
+  if (ctaH2 && (cta.line1 || cta.highlight)) {
+    ctaH2.textContent = '';
+    const span = document.createElement('span');
+    span.style.color = 'var(--orange-400)';
+    span.textContent = cta.highlight || '';
+    ctaH2.append(cta.line1 || '', document.createElement('br'), span);
+  }
+  if (cta.sub) setText('.cta-section p', cta.sub);
+
+  const brand = cfg.brand || {};
+  if (brand.logo) setImg('.nav-logo img, .footer-brand .logo img', brand.logo);
+  if (brand.footer) setText('.footer-brand > p', brand.footer);
+  if (brand.phone) setText('.footer-brand > div[style*="margin-top"]', '📞 ' + brand.phone);
+  if (brand.copyright) setText('.footer-bottom > span', brand.copyright);
+
+  const sections = cfg.sections || {};
+  const sectionMap = {
+    manfaat: ['#manfaat'],
+    komposisi: ['#komposisi'],
+    konsumsi: ['.cara-konsumsi'],
+    testimoni: ['#testi', '.testi-section'],
+    faq: ['#faq'],
+  };
+  Object.keys(sectionMap).forEach(key => {
+    if (sections[key] === false) {
+      sectionMap[key].forEach(s => qa(s).forEach(el => { el.style.display = 'none'; }));
+    }
+  });
+})();
+</script>
 
 </body>
 </html>

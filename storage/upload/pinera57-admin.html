@@ -369,6 +369,45 @@ textarea.form-control{resize:vertical;min-height:80px}
 .empty-state .icon{font-size:3rem;margin-bottom:1rem}
 .empty-state p{font-size:0.9rem}
 
+
+/* ── EDIT HALAMAN UTAMA ── */
+.hp-layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:1.4rem;align-items:start}
+.hp-col{display:flex;flex-direction:column;gap:1.2rem}
+.hp-sec-title{display:flex;align-items:center;gap:12px;margin-bottom:1.3rem}
+.hp-sec-icon{width:36px;height:36px;border-radius:10px;background:rgba(59,130,246,0.15);display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0}
+.hp-img{display:flex;gap:1rem;align-items:center;background:var(--bg3);border:1.5px dashed var(--border);border-radius:var(--radius-sm);padding:1rem;margin-bottom:1rem}
+.hp-img-thumb{width:110px;height:110px;border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;border:1px solid var(--border2)}
+.hp-img-thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.hp-hint{font-size:0.72rem;color:var(--text3);margin-top:0.6rem;line-height:1.6}
+.hp-row{display:grid;grid-template-columns:64px 1fr;gap:0.6rem;margin-bottom:0.6rem}
+.hp-row3{display:grid;grid-template-columns:64px 1fr 1fr;gap:0.6rem;margin-bottom:0.6rem}
+.hp-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.6rem}
+.hp-toggle-row{display:flex;justify-content:space-between;align-items:center;padding:0.75rem 0;border-bottom:1px solid var(--border2);font-size:0.85rem;color:var(--text2)}
+.hp-toggle-row:last-child{border-bottom:none}
+.hp-preview-col{position:sticky;top:calc(var(--header-h) + 1rem)}
+.pv{background:linear-gradient(135deg,#0a1628,#0d2040 55%,#0e3a7a);border-radius:10px;overflow:hidden;border:1px solid var(--border)}
+.pv-nav{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#0a1628;border-bottom:2px solid #f5921a}
+.pv-nav img{height:22px;object-fit:contain}
+.pv-nav-cta{font-size:0.5rem;background:#f5921a;color:#fff;padding:3px 9px;border-radius:50px;font-weight:700}
+.pv-hero{padding:18px 14px;display:flex;gap:10px;align-items:center}
+.pv-text{flex:1.15;min-width:0}
+.pv-badge{display:inline-block;font-size:0.45rem;font-weight:700;color:#faa830;background:rgba(232,124,16,0.15);border:1px solid rgba(232,124,16,0.4);padding:3px 8px;border-radius:50px;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em}
+.pv-h1{font-size:1rem;font-weight:800;line-height:1.15;color:#fff;margin-bottom:7px}
+.pv-sub{font-size:0.52rem;color:rgba(255,255,255,0.7);line-height:1.6;margin-bottom:9px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.pv-btns{display:flex;gap:5px;flex-wrap:wrap}
+.pv-btn1{font-size:0.5rem;font-weight:700;color:#fff;background:linear-gradient(135deg,#f5921a,#e87c10);padding:5px 10px;border-radius:50px}
+.pv-btn2{font-size:0.5rem;font-weight:600;color:#fff;border:1px solid rgba(255,255,255,0.3);padding:4px 9px;border-radius:50px}
+.pv-visual{flex:1;display:flex;justify-content:center}
+.pv-visual img{max-width:100%;max-height:150px;object-fit:contain}
+.pv-ticker{background:linear-gradient(90deg,#e87c10,#f5921a,#faa830,#f5921a,#e87c10);padding:6px 8px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px}
+.pv-ticker span{font-size:0.48rem;font-weight:700;color:#060e1e;white-space:nowrap}
+.pv-trust{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 12px;background:#0d2040}
+.pv-trust div{font-size:0.48rem;color:rgba(255,255,255,0.7);line-height:1.35}
+.pv-trust b{display:block;color:#fff;font-size:0.5rem}
+.hp-savebar{position:sticky;bottom:0;margin:1.4rem -2rem -2rem;padding:1rem 2rem;background:rgba(17,24,39,0.95);backdrop-filter:blur(8px);border-top:1px solid var(--border2);display:flex;justify-content:space-between;align-items:center;gap:1rem;z-index:40}
+@media(max-width:1100px){.hp-layout{grid-template-columns:1fr}.hp-preview-col{position:static}}
+@media(max-width:600px){.hp-grid3{grid-template-columns:1fr}.hp-img{flex-direction:column;align-items:flex-start}}
+
 /* ── RESPONSIVE ── */
 @media(max-width:1024px){.stats-grid{grid-template-columns:1fr 1fr}.charts-row{grid-template-columns:1fr}}
 @media(max-width:768px){.sidebar{transform:translateX(-100%)}.main{margin-left:0}.produk-grid{grid-template-columns:1fr 1fr}.form-row{grid-template-columns:1fr}.drawer{width:100%;right:-100%}}
@@ -388,12 +427,15 @@ textarea.form-control{resize:vertical;min-height:80px}
   <button class="nav-item" onclick="showPage('produk',this)">
     <span class="nav-icon">📦</span> Kelola Produk
   </button>
-  <button class="nav-item" onclick="showPage('pesanan',this)">
+  <button class="nav-item" id="nav-pesanan" onclick="showPage('pesanan',this)">
     <span class="nav-icon">🧾</span> Kelola Pesanan
     <span class="badge badge-yellow" style="margin-left:auto;font-size:0.65rem;padding:2px 7px" id="pesanan-badge">5</span>
   </button>
   <button class="nav-item" onclick="showPage('testi',this)">
     <span class="nav-icon">💬</span> Testimoni
+  </button>
+  <button class="nav-item" onclick="showPage('homepage',this)">
+    <span class="nav-icon">🏠</span> Halaman Utama
   </button>
   <div class="sidebar-label">Pengaturan</div>
   <button class="nav-item" onclick="showPage('settings',this)">
@@ -497,7 +539,7 @@ textarea.form-control{resize:vertical;min-height:80px}
       <div class="card">
         <div class="card-header">
           <div class="card-title">Pesanan Terbaru</div>
-          <button class="btn-sm btn-ghost" onclick="showPage('pesanan',document.querySelector('.nav-item:nth-child(4)'))">Lihat Semua →</button>
+          <button class="btn-sm btn-ghost" onclick="showPage('pesanan',document.getElementById('nav-pesanan'))">Lihat Semua →</button>
         </div>
         <div class="table-wrap" id="recent-orders-table"></div>
       </div>
@@ -554,6 +596,149 @@ textarea.form-control{resize:vertical;min-height:80px}
       <div class="testi-grid-admin" id="testi-grid"></div>
     </div>
 
+    <!-- ═══════════════ HALAMAN UTAMA ═══════════════ -->
+    <div class="page" id="page-homepage">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Edit Halaman Utama</div>
+          <div style="font-size:0.78rem;color:var(--text3);margin-top:3px">Ubah teks dan gambar landing page tanpa coding. Preview di kanan berubah langsung.</div>
+        </div>
+        <div style="display:flex;gap:0.6rem;align-items:center">
+          <span id="hp-dirty" class="badge badge-green">Tersimpan ✓</span>
+          <button class="btn-sm btn-ghost" onclick="window.open('pinera57-landing-v2.html','_blank')">↗ Buka Landing Page</button>
+        </div>
+      </div>
+
+      <div class="hp-layout">
+        <!-- FORM -->
+        <div class="hp-col">
+
+          <div class="card">
+            <div class="hp-sec-title"><div class="hp-sec-icon">🏠</div><div><div class="card-title">Hero (Bagian Paling Atas)</div><div class="card-sub">Yang pertama dilihat pengunjung</div></div></div>
+            <div class="hp-img">
+          <div class="hp-img-thumb"><img id="hp-img-hero" alt=""></div>
+          <div class="hp-img-actions">
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+              <button class="btn-sm btn-primary" onclick="document.getElementById('hp-file-hero').click()">📷 Ganti Gambar</button>
+              <button class="btn-sm btn-ghost" onclick="hpResetImg('hero')">↺ Kembalikan Default</button>
+            </div>
+            <div class="hp-hint">Gambar utama di sisi kanan hero. Format JPG/PNG/WEBP, maks 5MB. Disarankan rasio 1:1 (persegi) dan PNG transparan.</div>
+          </div>
+          <input type="file" id="hp-file-hero" accept="image/*" hidden onchange="hpUpload(this,'hero')">
+        </div>
+            <div class="form-group"><label>Teks Badge</label><input class="form-control hp-field" data-path="hero.badge" maxlength="90"></div>
+            <div class="form-group"><label>Judul Utama (3 baris)</label>
+              <div class="hp-grid3">
+                <input class="form-control hp-field" data-path="hero.line1" placeholder="Baris 1" maxlength="40">
+                <input class="form-control hp-field" data-path="hero.highlight" placeholder="Kata sorot (oranye)" maxlength="40">
+                <input class="form-control hp-field" data-path="hero.line3" placeholder="Baris 3" maxlength="40">
+              </div>
+            </div>
+            <div class="form-group"><label>Sub-judul</label><textarea class="form-control hp-field" data-path="hero.sub" rows="3" maxlength="300"></textarea></div>
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom:0"><label>Tombol Utama</label><input class="form-control hp-field" data-path="hero.cta1" maxlength="30"></div>
+              <div class="form-group" style="margin-bottom:0"><label>Tombol Sekunder</label><input class="form-control hp-field" data-path="hero.cta2" maxlength="30"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="hp-sec-title"><div class="hp-sec-icon">🏷️</div><div><div class="card-title">Bar Informasi (Strip Oranye)</div><div class="card-sub">5 poin singkat di bawah hero. Kolom kiri untuk emoji.</div></div></div>
+            <div id="hp-ticker-rows"></div>
+          </div>
+
+          <div class="card">
+            <div class="hp-sec-title"><div class="hp-sec-icon">✅</div><div><div class="card-title">Badge Kepercayaan</div><div class="card-sub">4 ikon di bawah tombol hero (BPOM, Halal, dll.)</div></div></div>
+            <div id="hp-trust-rows"></div>
+          </div>
+
+          <div class="card">
+            <div class="hp-sec-title"><div class="hp-sec-icon">📦</div><div><div class="card-title">Section Detail Produk</div><div class="card-sub">Foto besar produk + deskripsi</div></div></div>
+            <div class="hp-img">
+          <div class="hp-img-thumb"><img id="hp-img-detail" alt=""></div>
+          <div class="hp-img-actions">
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+              <button class="btn-sm btn-primary" onclick="document.getElementById('hp-file-detail').click()">📷 Ganti Gambar</button>
+              <button class="btn-sm btn-ghost" onclick="hpResetImg('detail')">↺ Kembalikan Default</button>
+            </div>
+            <div class="hp-hint">Foto produk yang tampil di section "Detail Produk". Disarankan foto kemasan + botol.</div>
+          </div>
+          <input type="file" id="hp-file-detail" accept="image/*" hidden onchange="hpUpload(this,'detail')">
+        </div>
+            <div class="form-group"><label>Judul Section</label><input class="form-control hp-field" data-path="detail.title" maxlength="70"></div>
+            <div class="form-group" style="margin-bottom:0"><label>Deskripsi</label><textarea class="form-control hp-field" data-path="detail.desc" rows="3" maxlength="400"></textarea></div>
+          </div>
+
+          <div class="card">
+            <div class="hp-sec-title"><div class="hp-sec-icon">📣</div><div><div class="card-title">Ajakan Penutup (CTA)</div><div class="card-sub">Banner ajakan sebelum footer</div></div></div>
+            <div class="form-row">
+              <div class="form-group"><label>Judul Baris 1</label><input class="form-control hp-field" data-path="cta.line1" maxlength="60"></div>
+              <div class="form-group"><label>Judul Baris 2 (oranye)</label><input class="form-control hp-field" data-path="cta.highlight" maxlength="60"></div>
+            </div>
+            <div class="form-group"><label>Sub-judul</label><textarea class="form-control hp-field" data-path="cta.sub" rows="2" maxlength="200"></textarea></div>
+            <div class="form-group" style="margin-bottom:0"><label>Teks Tombol</label><input class="form-control hp-field" data-path="cta.button" maxlength="50"></div>
+          </div>
+
+          <div class="card">
+            <div class="hp-sec-title"><div class="hp-sec-icon">🎨</div><div><div class="card-title">Logo & Footer</div><div class="card-sub">Identitas brand di navbar dan footer</div></div></div>
+            <div class="hp-img">
+          <div class="hp-img-thumb"><img id="hp-img-logo" alt=""></div>
+          <div class="hp-img-actions">
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+              <button class="btn-sm btn-primary" onclick="document.getElementById('hp-file-logo').click()">📷 Ganti Gambar</button>
+              <button class="btn-sm btn-ghost" onclick="hpResetImg('logo')">↺ Kembalikan Default</button>
+            </div>
+            <div class="hp-hint">Logo tampil di navbar dan footer. Disarankan PNG transparan, tinggi minimal 120px.</div>
+          </div>
+          <input type="file" id="hp-file-logo" accept="image/*" hidden onchange="hpUpload(this,'logo')">
+        </div>
+            <div class="form-group"><label>No. Telepon / WhatsApp</label><input class="form-control hp-field" data-path="brand.phone" maxlength="30"></div>
+            <div class="form-group"><label>Deskripsi Footer</label><textarea class="form-control hp-field" data-path="brand.footer" rows="2" maxlength="250"></textarea></div>
+            <div class="form-group" style="margin-bottom:0"><label>Teks Copyright</label><input class="form-control hp-field" data-path="brand.copyright" maxlength="100"></div>
+          </div>
+
+          <div class="card">
+            <div class="hp-sec-title"><div class="hp-sec-icon">👁️</div><div><div class="card-title">Tampilkan / Sembunyikan Section</div><div class="card-sub">Matikan section yang belum ingin ditampilkan</div></div></div>
+            <div id="hp-section-toggles"></div>
+          </div>
+
+        </div>
+
+        <!-- PREVIEW -->
+        <div class="hp-preview-col">
+          <div class="card" style="padding:1.1rem">
+            <div class="card-header" style="margin-bottom:0.9rem">
+              <div><div class="card-title">Live Preview</div><div class="card-sub">Tampilan hero di landing page</div></div>
+              <span class="badge badge-blue">Realtime</span>
+            </div>
+            <div class="pv">
+              <div class="pv-nav"><img id="pv-logo" alt=""><span class="pv-nav-cta">Beli Sekarang</span></div>
+              <div class="pv-hero">
+                <div class="pv-text">
+                  <div class="pv-badge" id="pv-badge"></div>
+                  <div class="pv-h1" id="pv-h1"></div>
+                  <div class="pv-sub" id="pv-sub"></div>
+                  <div class="pv-btns"><span class="pv-btn1" id="pv-cta1"></span><span class="pv-btn2" id="pv-cta2"></span></div>
+                </div>
+                <div class="pv-visual"><img id="pv-img" alt=""></div>
+              </div>
+              <div class="pv-ticker" id="pv-ticker"></div>
+              <div class="pv-trust" id="pv-trust"></div>
+            </div>
+            <div class="hp-hint" style="margin-top:0.9rem">Preview disederhanakan. Tata letak final mengikuti landing page asli.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hp-savebar">
+        <div style="font-size:0.78rem;color:var(--text3)">Perubahan baru aktif di landing page setelah disimpan.</div>
+        <div style="display:flex;gap:0.6rem">
+          <button class="btn-sm btn-ghost" onclick="hpResetAll()">↺ Reset Semua</button>
+          <button class="btn-sm btn-ghost" onclick="hpExport()">⬇ Export JSON</button>
+          <button class="btn-sm btn-orange" onclick="hpSave()">💾 Simpan & Publish</button>
+        </div>
+      </div>
+    </div>
+
     <!-- ═══════════════ SETTINGS ═══════════════ -->
     <div class="page" id="page-settings">
       <div class="page-header"><div class="page-title">Pengaturan</div></div>
@@ -577,7 +762,7 @@ textarea.form-control{resize:vertical;min-height:80px}
             <div style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--blue-l);line-height:2">
               GET /products · POST /products · PUT /products/:id · DELETE /products/:id<br>
               GET /orders · PUT /orders/:id/status<br>
-              GET /testimonials · POST /testimonials · PUT /testimonials/:id · DELETE /testimonials/:id
+              GET /testimonials · POST /testimonials · PUT /testimonials/:id · DELETE /testimonials/:id<br>GET /site-config · PUT /site-config · POST /uploads
             </div>
           </div>
           <button class="btn-sm btn-primary" onclick="showToast('Konfigurasi API disimpan!','success')">Simpan Konfigurasi</button>
@@ -739,17 +924,12 @@ function showPage(id, btn) {
   document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
   document.getElementById("page-"+id).classList.add("active");
   if (btn) btn.classList.add("active");
-  const titles = {dashboard:"Dashboard",produk:"Kelola Produk",pesanan:"Kelola Pesanan",testi:"Testimoni",settings:"Pengaturan"};
+  const titles = {dashboard:"Dashboard",produk:"Kelola Produk",pesanan:"Kelola Pesanan",testi:"Testimoni",homepage:"Edit Halaman Utama",settings:"Pengaturan"};
   document.getElementById("topbar-title").textContent = titles[id] || id;
-  if (id === "produk") renderProdukGrid();
-  if (id === "dashboard" || id === "pesanan") {
-    loadOrdersFromApi({ silent: true }).then(() => {
-      renderRecentOrders();
-      if (id === "pesanan") renderOrders();
-    }).catch(() => {});
-  }
-  if (id === "pesanan") renderOrders();
-  if (id === "testi") renderTesti();
+  if (id === "produk") loadProductsFromApi().then(renderProdukGrid).catch(() => renderProdukGrid());
+  if (id === "pesanan") loadOrdersFromApi().then(() => { renderRecentOrders(); renderOrders(); }).catch(() => renderOrders());
+  if (id === "testi") loadTestimonialsFromApi().then(renderTesti).catch(() => renderTesti());
+  if (id === "homepage") initHomepage();
 }
 
 // ══════════════════════════════════════════
@@ -829,7 +1009,6 @@ function openProdukModal(id = null) {
   const m = document.getElementById("modal-produk");
   document.getElementById("modal-produk-title").textContent = id ? "Edit Produk" : "Tambah Produk Baru";
   document.getElementById("produk-edit-id").value = id || "";
-  resetImgPreview();
   if (id) {
     const p = products.find(x => x.id === id);
     if (p) {
@@ -853,6 +1032,9 @@ function openProdukModal(id = null) {
 
 function editProduk(id) { openProdukModal(id); }
 
+// ══════════════════════════════════════════
+// API
+// ══════════════════════════════════════════
 const API_BASE = "/api";
 
 function getCsrfToken() {
@@ -870,8 +1052,9 @@ function getCsrfToken() {
 }
 
 async function apiRequest(path, options = {}) {
+  const isFormData = typeof FormData !== "undefined" && options.body instanceof FormData;
   const headers = {
-    "Content-Type": "application/json",
+    ...(isFormData ? {} : { "Content-Type": "application/json" }),
     "Accept": "application/json",
     "X-Requested-With": "XMLHttpRequest",
     ...options.headers,
@@ -899,6 +1082,21 @@ async function apiRequest(path, options = {}) {
   }
 
   return body;
+}
+
+function resolveImageUrl(v) {
+  if (!v) return null;
+  let s = String(v).trim();
+  if (!s || s === "null" || s === "undefined") return null;
+  s = s.replace(/\\/g, '/');
+  if (s.startsWith('http://') || s.startsWith('https://') || s.startsWith('data:image/') || s.startsWith('//') || s.startsWith('/')) {
+    return s;
+  }
+  if (s.startsWith('storage/app/public/')) s = s.replace(/^storage\/app\/public\//, '');
+  if (s.startsWith('app/public/')) s = s.replace(/^app\/public\//, '');
+  if (s.startsWith('public/')) s = s.replace(/^public\//, '');
+  if (s.startsWith('storage/')) return '/' + s;
+  return '/storage/' + s;
 }
 
 async function loadProductsFromApi() {
@@ -962,19 +1160,21 @@ async function loadOrdersFromApi(options = {}) {
   }
 }
 
-function resolveImageUrl(v) {
-  if (!v) return null;
-  let s = String(v).trim();
-  if (!s || s === "null" || s === "undefined") return null;
-  s = s.replace(/\\/g, '/');
-  if (s.startsWith('http://') || s.startsWith('https://') || s.startsWith('data:image/') || s.startsWith('//') || s.startsWith('/')) {
-    return s;
-  }
-  if (s.startsWith('storage/app/public/')) s = s.replace(/^storage\/app\/public\//, '');
-  if (s.startsWith('app/public/')) s = s.replace(/^app\/public\//, '');
-  if (s.startsWith('public/')) s = s.replace(/^public\//, '');
-  if (s.startsWith('storage/')) return '/' + s;
-  return '/storage/' + s;
+function normalizeTestimonial(raw) {
+  return {
+    ...raw,
+    id: Number(raw.id),
+    nama: raw.nama || raw.name || "-",
+    lokasi: raw.kota || raw.location || "-",
+    rating: Number(raw.rating) || 5,
+    isi: raw.isi || raw.content || "",
+    visible: raw.visible ?? (raw.status === "tampil"),
+  };
+}
+
+async function loadTestimonialsFromApi() {
+  const data = await apiRequest("/testimonials");
+  if (Array.isArray(data)) testimonials = data.map(normalizeTestimonial);
 }
 
 async function saveProduk() {
@@ -1145,7 +1345,7 @@ async function updateOrderStatus(id) {
 
 function openWhatsApp(hp, nama, orderId) {
   const msg = encodeURIComponent(`Halo ${nama}, kami ingin mengkonfirmasi pesanan Anda dengan nomor ${orderId}. Terima kasih sudah memesan Pinera 57! 🌿`);
-  window.open(`https://wa.me/62${hp.replace(/^0/,"").replace(/\D/,"")}?text=${msg}`,"_blank");
+  window.open(`https://wa.me/62${hp.replace(/^0/,"").replace(/\D/g,"")}?text=${msg}`,"_blank");
 }
 
 function exportCSV() {
@@ -1209,37 +1409,61 @@ function editTesti(id) {
   document.getElementById("modal-testi").classList.add("open");
 }
 
-function saveTesti() {
+async function saveTesti() {
   const id = document.getElementById("testi-edit-id").value;
   const nama = document.getElementById("t-nama").value.trim();
   const isi = document.getElementById("t-isi").value.trim();
   if (!nama || !isi) { showToast("Nama dan isi testimoni wajib diisi!","error"); return; }
-  const data = { nama, lokasi:document.getElementById("t-lok").value, rating:parseInt(document.getElementById("t-rating").value), isi, visible:document.getElementById("t-visible").value==="1" };
-  if (id) {
-    const idx = testimonials.findIndex(t => t.id == id);
-    if (idx >= 0) testimonials[idx] = {...testimonials[idx],...data};
-    showToast("Testimoni diperbarui! ✓","success");
-  } else {
-    data.id = Date.now();
-    testimonials.push(data);
-    showToast("Testimoni ditambahkan! ✓","success");
+  const data = {
+    nama,
+    kota: document.getElementById("t-lok").value,
+    rating: parseInt(document.getElementById("t-rating").value) || 5,
+    isi,
+    visible: document.getElementById("t-visible").value === "1",
+  };
+  try {
+    if (id) {
+      const res = await apiRequest(`/testimonials/${id}`, { method: "PUT", body: JSON.stringify(data) });
+      const saved = res?.data;
+      const idx = testimonials.findIndex(t => t.id == Number(id));
+      if (saved && idx >= 0) testimonials[idx] = normalizeTestimonial(saved);
+      showToast("Testimoni diperbarui! ✓","success");
+    } else {
+      const res = await apiRequest("/testimonials", { method: "POST", body: JSON.stringify(data) });
+      const saved = res?.data;
+      if (saved) testimonials.unshift(normalizeTestimonial(saved));
+      showToast("Testimoni ditambahkan! ✓","success");
+    }
+    closeModal("modal-testi");
+    renderTesti();
+  } catch (err) {
+    showToast(err.message || "Gagal menyimpan testimoni.", "error");
   }
-  closeModal("modal-testi");
-  renderTesti();
 }
 
-function toggleVisibility(id, val) {
-  // TODO: await fetch(`${API_BASE}/testimonials/${id}`, { method: "PUT", body: JSON.stringify({visible:val}) })
-  const t = testimonials.find(x => x.id === id);
-  if (t) { t.visible = val; showToast(`Testimoni ${val?"ditampilkan":"disembunyikan"}.`,"success"); renderTesti(); }
+async function toggleVisibility(id, val) {
+  try {
+    await apiRequest(`/testimonials/${id}`, { method: "PUT", body: JSON.stringify({ visible: val }) });
+    const t = testimonials.find(x => x.id === Number(id));
+    if (t) t.visible = val;
+    showToast(`Testimoni ${val?"ditampilkan":"disembunyikan"}.`,"success");
+  } catch (err) {
+    showToast(err.message || "Gagal mengubah visibilitas testimoni.", "error");
+  }
+  renderTesti();
 }
 
 function confirmDeleteTesti(id) {
   const t = testimonials.find(x => x.id === id);
-  showConfirm(`Hapus testimoni dari "${t?.nama}"?`, "Data tidak bisa dipulihkan.", () => {
-    testimonials = testimonials.filter(x => x.id !== id);
-    renderTesti();
-    showToast("Testimoni dihapus.","warning");
+  showConfirm(`Hapus testimoni dari "${t?.nama}"?`, "Data tidak bisa dipulihkan.", async () => {
+    try {
+      await apiRequest(`/testimonials/${id}`, { method: "DELETE" });
+      testimonials = testimonials.filter(x => x.id !== id);
+      renderTesti();
+      showToast("Testimoni dihapus.","warning");
+    } catch (err) {
+      showToast(err.message || "Gagal menghapus testimoni.", "error");
+    }
   });
 }
 
@@ -1255,7 +1479,8 @@ function closeDrawer() {
 }
 
 let confirmCallback = null;
-function showConfirm(title, sub, cb) {
+function showConfirm(title, sub, cb, okLabel = "Ya, Hapus") {
+  document.getElementById("confirm-ok-btn").textContent = okLabel;
   document.getElementById("confirm-title").textContent = title;
   document.getElementById("confirm-sub").textContent = sub;
   confirmCallback = cb;
@@ -1303,6 +1528,206 @@ function resetImgPreview() {
 // ══════════════════════════════════════════
 // INIT
 // ══════════════════════════════════════════
+
+// ══════════════════════════════════════════
+// EDIT HALAMAN UTAMA
+// ══════════════════════════════════════════
+const DEFAULT_LOGO = document.querySelector(".sidebar-logo img").src;
+const siteDefaults = {
+  hero: {
+    badge: "🌿 Suplemen Herbal Alami · Bersertifikat BPOM & Halal MUI",
+    line1: "Jaga Jantung &", highlight: "Peredaran Darah", line3: "dengan Pinera 57",
+    sub: "Kombinasi eksklusif Omega-3 (EPA & DHA) dan Ekstrak Pinus Merah Korea. Formula herbal 500 mg untuk mengontrol kolesterol, tekanan darah, dan menjaga stamina harian.",
+    cta1: "Beli Sekarang →", cta2: "Lihat Manfaat", image: PODIUM_IMG
+  },
+  ticker: [
+    {icon:"🫀", text:"Kesehatan Jantung"}, {icon:"🩸", text:"Lancarkan Peredaran Darah"},
+    {icon:"🔬", text:"Kontrol Kolesterol"}, {icon:"💪", text:"Stamina Harian"}, {icon:"🌿", text:"100% Herbal Alami"}
+  ],
+  trust: [
+    {icon:"✅", title:"BPOM", sub:"SD202396041"}, {icon:"🕌", title:"Halal MUI", sub:"Bersertifikat"},
+    {icon:"🚚", title:"Gratis Ongkir", sub:"Se-Indonesia"}, {icon:"🔒", title:"Checkout Aman", sub:"Tanpa Login"}
+  ],
+  detail: {
+    title: "Kualitas Premium dalam Setiap Kapsul",
+    desc: "Pinera 57 diproduksi dengan standar kualitas ketat, menggunakan bahan-bahan pilihan yang telah teruji secara klinis dan mendapat izin resmi BPOM serta sertifikasi Halal MUI.",
+    image: PRODUK_IMG
+  },
+  cta: {
+    line1: "Jangan Tunggu Sampai Sakit.", highlight: "Cegah Sejak Sekarang.",
+    sub: "Ribuan pelanggan sudah merasakan manfaatnya. Bergabunglah dan mulai hidup lebih sehat hari ini.",
+    button: "Pesan Sekarang – Tanpa Perlu Daftar"
+  },
+  brand: {
+    logo: DEFAULT_LOGO, phone: "+62-822-2339-5757",
+    footer: "Suplemen herbal alami berbasis Omega-3 dan Ekstrak Pinus Merah Korea. Teruji BPOM, bersertifikat Halal MUI untuk Indonesia yang lebih sehat.",
+    copyright: "© 2026 Pinera 57 · Treninet. Semua hak dilindungi."
+  },
+  sections: { manfaat:true, komposisi:true, konsumsi:true, testimoni:true, faq:true }
+};
+let siteConfig = JSON.parse(JSON.stringify(siteDefaults));
+let hpReady = false;
+let hpLoaded = false;
+const hpImgPaths = { hero:"hero.image", detail:"detail.image", logo:"brand.logo" };
+const hpSectionLabels = {
+  manfaat:"Manfaat (7 manfaat utama)", komposisi:"Komposisi & Legalitas",
+  konsumsi:"Cara Konsumsi", testimoni:"Testimoni Pelanggan", faq:"FAQ"
+};
+
+function deepMerge(base, override) {
+  if (Array.isArray(base) || Array.isArray(override)) return override ?? base;
+  if (base && typeof base === "object" && override && typeof override === "object") {
+    const out = { ...base };
+    Object.keys(override).forEach(k => { out[k] = deepMerge(base[k], override[k]); });
+    return out;
+  }
+  return override === undefined ? base : override;
+}
+
+async function loadSiteConfigFromApi() {
+  if (hpLoaded) return;
+  try {
+    const saved = await apiRequest("/site-config");
+    if (saved && typeof saved === "object" && !Array.isArray(saved)) {
+      siteConfig = deepMerge(siteDefaults, saved);
+    }
+  } catch (err) {
+    showToast("Gagal memuat konfigurasi halaman utama.", "warning");
+  }
+  hpLoaded = true;
+}
+
+function getPath(o, p) { return p.split(".").reduce((a, k) => (a == null ? a : a[k]), o); }
+function setPath(o, p, v) {
+  const ks = p.split("."); const last = ks.pop();
+  ks.reduce((a, k) => a[k], o)[last] = v;
+}
+
+async function initHomepage() {
+  await loadSiteConfigFromApi();
+  if (!hpReady) {
+    document.getElementById("hp-ticker-rows").innerHTML = siteConfig.ticker.map((_, i) =>
+      `<div class="hp-row">
+        <input class="form-control hp-field" style="text-align:center" maxlength="4" data-path="ticker.${i}.icon">
+        <input class="form-control hp-field" maxlength="40" data-path="ticker.${i}.text">
+      </div>`).join("");
+    document.getElementById("hp-trust-rows").innerHTML = siteConfig.trust.map((_, i) =>
+      `<div class="hp-row3">
+        <input class="form-control hp-field" style="text-align:center" maxlength="4" data-path="trust.${i}.icon">
+        <input class="form-control hp-field" maxlength="30" placeholder="Judul" data-path="trust.${i}.title">
+        <input class="form-control hp-field" maxlength="30" placeholder="Keterangan" data-path="trust.${i}.sub">
+      </div>`).join("");
+    document.getElementById("hp-section-toggles").innerHTML = Object.keys(hpSectionLabels).map(k =>
+      `<div class="hp-toggle-row"><span>${hpSectionLabels[k]}</span>
+        <label class="toggle"><input type="checkbox" class="hp-field" data-path="sections.${k}">
+        <div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>`).join("");
+    document.getElementById("page-homepage").addEventListener("input", e => {
+      const el = e.target.closest(".hp-field");
+      if (!el) return;
+      setPath(siteConfig, el.dataset.path, el.type === "checkbox" ? el.checked : el.value);
+      hpMarkDirty(); hpPreview();
+    });
+    hpReady = true;
+  }
+  hpFill(); hpRefreshImgs(); hpPreview();
+}
+
+function hpFill() {
+  document.querySelectorAll("#page-homepage .hp-field").forEach(el => {
+    const v = getPath(siteConfig, el.dataset.path);
+    if (el.type === "checkbox") el.checked = !!v; else el.value = v ?? "";
+  });
+}
+
+function hpRefreshImgs() {
+  Object.keys(hpImgPaths).forEach(k => {
+    document.getElementById("hp-img-" + k).src = getPath(siteConfig, hpImgPaths[k]);
+  });
+}
+
+function hpPreview() {
+  const c = siteConfig;
+  document.getElementById("pv-logo").src = c.brand.logo;
+  document.getElementById("pv-img").src = c.hero.image;
+  document.getElementById("pv-badge").textContent = c.hero.badge;
+  document.getElementById("pv-sub").textContent = c.hero.sub;
+  document.getElementById("pv-cta1").textContent = c.hero.cta1;
+  document.getElementById("pv-cta2").textContent = c.hero.cta2;
+  const h = document.getElementById("pv-h1");
+  h.textContent = "";
+  const hl = document.createElement("span");
+  hl.textContent = c.hero.highlight; hl.style.color = "#f5921a";
+  h.append(c.hero.line1, document.createElement("br"), hl, document.createElement("br"), c.hero.line3);
+  const tk = document.getElementById("pv-ticker"); tk.textContent = "";
+  c.ticker.forEach(t => { const s = document.createElement("span"); s.textContent = `${t.icon} ${t.text}`; tk.appendChild(s); });
+  const tr = document.getElementById("pv-trust"); tr.textContent = "";
+  c.trust.forEach(t => {
+    const d = document.createElement("div"); const b = document.createElement("b");
+    b.textContent = `${t.icon} ${t.title}`; d.append(b, t.sub); tr.appendChild(d);
+  });
+}
+
+function hpMarkDirty() {
+  const b = document.getElementById("hp-dirty");
+  b.className = "badge badge-yellow"; b.textContent = "● Belum disimpan";
+}
+
+async function hpUpload(input, key) {
+  const f = input.files[0];
+  if (!f) return;
+  if (!f.type.startsWith("image/")) { showToast("File harus berupa gambar!", "error"); return; }
+  if (f.size > 5 * 1024 * 1024) { showToast("Ukuran file maks 5MB!", "error"); return; }
+  try {
+    const fd = new FormData();
+    fd.append("file", f);
+    showToast("Mengunggah gambar...", "info");
+    const res = await apiRequest("/uploads", { method: "POST", body: fd });
+    const url = res?.url;
+    if (!url) throw new Error("Upload gagal.");
+    setPath(siteConfig, hpImgPaths[key], url);
+    hpRefreshImgs(); hpPreview(); hpMarkDirty();
+    showToast("Gambar diunggah. Jangan lupa simpan.", "success");
+  } catch (err) {
+    showToast(err.message || "Gagal mengunggah gambar.", "error");
+  }
+  input.value = "";
+}
+
+function hpResetImg(key) {
+  setPath(siteConfig, hpImgPaths[key], getPath(siteDefaults, hpImgPaths[key]));
+  hpRefreshImgs(); hpPreview(); hpMarkDirty();
+  showToast("Gambar dikembalikan ke default.", "warning");
+}
+
+async function hpSave() {
+  try {
+    await apiRequest("/site-config", {
+      method: "PUT",
+      body: JSON.stringify(siteConfig),
+    });
+    const b = document.getElementById("hp-dirty");
+    b.className = "badge badge-green"; b.textContent = "Tersimpan ✓";
+    showToast("Halaman utama disimpan!", "success");
+  } catch (err) {
+    showToast(err.message || "Gagal menyimpan halaman utama.", "error");
+  }
+}
+
+function hpResetAll() {
+  showConfirm("Reset semua ke default?", "Semua teks dan gambar halaman utama kembali ke awal.", () => {
+    siteConfig = JSON.parse(JSON.stringify(siteDefaults));
+    hpFill(); hpRefreshImgs(); hpPreview(); hpMarkDirty();
+    showToast("Dikembalikan ke default.", "warning");
+  }, "Ya, Reset");
+}
+
+function hpExport() {
+  const blob = new Blob([JSON.stringify(siteConfig, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "site-config-pinera57.json"; a.click();
+  showToast("Config diexport!", "success");
+}
+
 (async function initDashboard() {
   try {
     await loadProductsFromApi();

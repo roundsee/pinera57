@@ -121,8 +121,8 @@ class CheckoutController extends Controller
                     'payment_method' => $invoice->getPaymentMethod(),
                     'amount' => (int) $invoice->getAmount(),
                     'invoice_url' => $invoice->getInvoiceUrl(),
-                    'payload' => $invoice,
-                    'paid_at' => $invoice->getPaidAt(),
+                    'payload' => $invoice->jsonSerialize(),
+                    'paid_at' => null,
                     'expires_at' => $invoice->getExpiryDate(),
                 ]
             );

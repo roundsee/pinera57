@@ -504,7 +504,7 @@ body{font-family:'Poppins',sans-serif;background:var(--cream);color:var(--dark);
     <button class="btn-cart" onclick="toggleCart()">
       🛒 Keranjang <span class="cart-badge" id="cart-badge">0</span>
     </button>
-    <a href="#produk" class="nav-cta">Beli Sekarang</a>
+    <a href="https://wa.me/62881080577782?text=Saya%20mau%20beli%20PINERA57%2C%20bagaimana%20caranya%20%3F" target="_blank" rel="noopener" class="nav-cta">Beli Sekarang</a>
   </div>
 </nav>
 
@@ -517,7 +517,7 @@ body{font-family:'Poppins',sans-serif;background:var(--cream);color:var(--dark);
     <h1>Jaga Jantung &<br><span class="highlight">Peredaran Darah</span><br>dengan Pinera 57</h1>
     <p>Kombinasi eksklusif <strong style="color:var(--orange-300);font-weight:600;">Omega-3 (EPA &amp; DHA)</strong> dan <strong style="color:var(--orange-300);font-weight:600;">Ekstrak Pinus Merah Korea</strong>. Formula herbal 500 mg untuk mengontrol kolesterol, tekanan darah, dan menjaga stamina harian.</p>
     <div class="hero-actions">
-      <a href="#produk" class="btn-primary">Beli Sekarang →</a>
+      <a href="https://wa.me/62881080577782?text=Saya%20mau%20beli%20PINERA57%2C%20bagaimana%20caranya%20%3F" target="_blank" rel="noopener" class="btn-primary">Beli Sekarang →</a>
       <a href="#manfaat" class="btn-outline-w">Lihat Manfaat</a>
     </div>
     <div class="hero-trust">
@@ -928,9 +928,16 @@ function addToCart(name,price){
   showToast('✅ '+name+' ditambahkan!');
 }
 
+const WA_NUMBER='62881080577782';
+const WA_MESSAGE='Saya mau beli PINERA57, bagaimana caranya ?';
+
+function beliSekarang(){
+  const url='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(WA_MESSAGE);
+  window.open(url,'_blank','noopener');
+}
+
 function buyNow(name,price){
-  addToCart(name,price);
-  setTimeout(()=>toggleCart(),350);
+  beliSekarang();
 }
 
 function changeQty(i,delta){

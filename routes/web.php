@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\SiteConfigController as AdminSiteConfigController;
 use App\Http\Controllers\Admin\TestimonialController as AdminTestimonialController;
+use App\Http\Controllers\Admin\UploadController as AdminUploadController;
 use App\Http\Controllers\ProductPageController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\File;
@@ -75,6 +77,10 @@ Route::prefix('api')->middleware('auth')->group(function () {
     Route::post('/testimonials', [AdminTestimonialController::class, 'store']);
     Route::put('/testimonials/{testimonial}', [AdminTestimonialController::class, 'update']);
     Route::delete('/testimonials/{testimonial}', [AdminTestimonialController::class, 'destroy']);
+
+    Route::get('/site-config', [AdminSiteConfigController::class, 'show']);
+    Route::put('/site-config', [AdminSiteConfigController::class, 'update']);
+    Route::post('/uploads', [AdminUploadController::class, 'store']);
 });
 
 require __DIR__.'/auth.php';

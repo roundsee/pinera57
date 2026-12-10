@@ -457,8 +457,10 @@
     }
 
     function buyProductNow(buttonEl) {
-      addProductToCart(buttonEl);
-      window.location.href = "{{ route('checkout.index') }}";
+      const waNumber = '62881080577782';
+      const waMessage = 'Saya mau beli PINERA57, bagaimana caranya ?';
+      const waUrl = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(waMessage);
+      window.open(waUrl, '_blank', 'noopener');
     }
 
     window.addEventListener('storage', (event) => {
