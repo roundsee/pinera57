@@ -57,7 +57,23 @@ class ProductCatalogController extends Controller
             }
         }
 
-        if (Str::startsWith($trimmed, ['http://', 'https://', 'data:image/', '//'])) {
+        if (Str::startsWith($trimmed, 'data:image/')) {
+            return $trimmed;
+        }
+
+        if (Str::startsWith($trimmed, ['http://', 'https://', '//'])) {
+            $path = parse_url($trimmed, PHP_URL_PATH);
+
+            if (is_string($path) && $path !== '') {
+                if (Str::startsWith($path, '/uploads/')) {
+                    return $path;
+                }
+
+                if (Str::startsWith($path, '/storage/')) {
+                    return '/uploads/' . ltrim(Str::after($path, '/storage/'), '/');
+                }
+            }
+
             return $trimmed;
         }
 

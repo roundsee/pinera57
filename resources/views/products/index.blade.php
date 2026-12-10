@@ -266,7 +266,8 @@
           <article class="card" data-product-id="{{ $product->id }}" data-product-name="{{ $product->name }}" data-product-price="{{ (int)$product->price }}">
             <div class="thumb">
               @if(!empty($product->image_url))
-                <img src="{{ $product->image_url }}" alt="{{ $product->name }}" loading="lazy">
+                <img src="{{ $product->image_url }}" alt="{{ $product->name }}" loading="lazy"
+                     onerror="this.onerror=null;this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<div class=&quot;thumb-fallback&quot;>📦</div>')">
               @else
                 <div class="thumb-fallback">📦</div>
               @endif
