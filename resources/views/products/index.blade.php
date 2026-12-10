@@ -313,7 +313,7 @@
       </section>
     @endif
 
-    <p class="footer-note">Sumber data: tabel products (filter: is_active = true).</p>
+    
   </main>
 
   <div id="toast" class="toast" aria-live="polite"></div>
