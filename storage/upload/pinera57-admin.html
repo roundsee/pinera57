@@ -1099,6 +1099,18 @@ function resolveImageUrl(v) {
   return '/storage/' + s;
 }
 
+function toStoredImagePath(v) {
+  if (!v) return "";
+  const s = String(v).trim();
+  if (!/^(https?:)?\/\//i.test(s)) return s;
+  try {
+    const u = new URL(s, window.location.origin);
+    if (u.pathname.startsWith('/uploads/')) return u.pathname;
+    if (u.pathname.startsWith('/storage/')) return '/uploads/' + u.pathname.slice('/storage/'.length);
+  } catch (e) {}
+  return s;
+}
+
 async function loadProductsFromApi() {
   const data = await apiRequest("/products");
   if (!Array.isArray(data)) return;
@@ -1182,7 +1194,8 @@ async function saveProduk() {
   const nama = document.getElementById("p-nama").value.trim();
   const harga = parseInt(document.getElementById("p-harga").value);
   if (!nama || !harga) { showToast("Nama dan harga wajib diisi!","error"); return; }
-  const currentPreviewSrc = document.getElementById("img-preview").src || "";
+  const previewEl = document.getElementById("img-preview");
+  const currentPreviewSrc = toStoredImagePath(previewEl.getAttribute("src") || previewEl.src || "");
   const data = {
     nama, harga,
     hargaCoret: parseInt(document.getElementById("p-harga-coret").value) || null,
@@ -1701,10 +1714,15 @@ function hpResetImg(key) {
 
 async function hpSave() {
   try {
+    const payload = JSON.parse(JSON.stringify(siteConfig));
+    Object.values(hpImgPaths).forEach(path => {
+      setPath(payload, path, toStoredImagePath(getPath(payload, path)));
+    });
     await apiRequest("/site-config", {
       method: "PUT",
-      body: JSON.stringify(siteConfig),
+      body: JSON.stringify(payload),
     });
+    siteConfig = payload;
     const b = document.getElementById("hp-dirty");
     b.className = "badge badge-green"; b.textContent = "Tersimpan ✓";
     showToast("Halaman utama disimpan!", "success");

@@ -263,10 +263,20 @@
     @else
       <section class="grid">
         @foreach($products as $product)
+          @php
+            $imageUrl = $product->image_url;
+            if (is_string($imageUrl)) {
+                if (preg_match('#^(?:https?:)?//[^/]+(/uploads/.+)$#i', $imageUrl, $matches)) {
+                    $imageUrl = $matches[1];
+                } elseif (preg_match('#^(?:https?:)?//[^/]+(/storage/.+)$#i', $imageUrl, $matches)) {
+                    $imageUrl = '/uploads/' . ltrim(substr($matches[1], strlen('/storage/')), '/');
+                }
+            }
+          @endphp
           <article class="card" data-product-id="{{ $product->id }}" data-product-name="{{ $product->name }}" data-product-price="{{ (int)$product->price }}">
             <div class="thumb">
-              @if(!empty($product->image_url))
-                <img src="{{ $product->image_url }}" alt="{{ $product->name }}" loading="lazy"
+              @if(!empty($imageUrl))
+                <img src="{{ $imageUrl }}" alt="{{ $product->name }}" loading="lazy"
                      onerror="this.onerror=null;this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<div class=&quot;thumb-fallback&quot;>📦</div>')">
               @else
                 <div class="thumb-fallback">📦</div>
