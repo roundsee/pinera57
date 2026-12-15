@@ -1735,8 +1735,11 @@ function hpPreview() {
   h.append(c.hero.line1, document.createElement("br"), hl, document.createElement("br"), c.hero.line3);
   const lk = document.getElementById("pv-links"); lk.textContent = "";
   c.nav.links.filter(l => l.show).forEach(l => { const s = document.createElement("span"); s.textContent = l.label; lk.appendChild(s); });
-  document.getElementById("pv-nav-cart").textContent = `🛒 ${c.nav.cartBtn} 0`;
-  document.getElementById("pv-nav-buy").textContent = c.nav.buyBtn;
+  const pvCart = document.getElementById("pv-nav-cart"), pvBuy = document.getElementById("pv-nav-buy");
+  pvCart.textContent = `🛒 ${c.nav.cartBtn} 0`;
+  pvCart.style.display = (c.nav.cartBtn || "").trim() ? "" : "none";
+  pvBuy.textContent = c.nav.buyBtn;
+  pvBuy.style.display = (c.nav.buyBtn || "").trim() ? "" : "none";
   document.getElementById("pv-addcart").textContent = c.buttons.addToCart;
   document.getElementById("pv-buynow").textContent = c.buttons.buyNow;
   document.getElementById("pv-sticky").textContent = c.buttons.sticky;

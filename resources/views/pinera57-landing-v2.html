@@ -1506,5 +1506,44 @@ if(window.location.hash==='#produk'){
 })();
 </script>
 
+<script>
+(function(){
+  const nav = (window.__SITE_CONFIG__ || {}).nav;
+  if (!nav || typeof nav !== 'object') return;
+
+  const ul = document.querySelector('.nav-links');
+  if (ul && Array.isArray(nav.links)) {
+    ul.textContent = '';
+    nav.links.forEach(l => {
+      if (!l.show || !(l.label || '').trim()) return;
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = l.href === '#produk' ? '/produk' : (l.href || '#');
+      a.textContent = l.label;
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+  }
+
+  const cart = document.querySelector('.btn-cart');
+  if (cart) {
+    const label = (nav.cartBtn || '').trim();
+    if (!label) {
+      cart.style.display = 'none';
+    } else {
+      const badge = document.getElementById('cart-badge');
+      cart.textContent = '🛒 ' + label + ' ';
+      if (badge) cart.appendChild(badge);
+    }
+  }
+
+  const buy = document.querySelector('.nav-cta');
+  if (buy) {
+    const label = (nav.buyBtn || '').trim();
+    if (!label) buy.style.display = 'none';
+    else buy.textContent = label;
+  }
+})();
+</script>
 </body>
 </html>
