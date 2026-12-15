@@ -1580,7 +1580,7 @@ const siteDefaults = {
   },
   buttons: {
     addToCart: "+ Keranjang", buyNow: "Beli Sekarang",
-    sticky: "+ Tambah ke Keranjang", checkout: "Lanjut ke Checkout →"
+    sticky: "Beli Sekarang", checkout: "Lanjut ke Checkout →"
   },
   sectionsText: {
     produk:{label:"Pilihan Produk",title:"Pilih Paket Terbaik untuk Anda",sub:"Tanpa perlu daftar atau login. Pilih produk, langsung checkout dalam 3 menit."},

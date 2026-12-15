@@ -785,7 +785,7 @@ body{font-family:var(--font-body),sans-serif;background:var(--cream);color:var(-
     <div class="sticky-label">Pinera 57 – Suplemen Herbal 500 mg</div>
     <div class="sticky-price">Mulai Rp 400.000</div>
   </div>
-  <button class="btn-primary" style="padding:12px 28px;font-size:0.88rem" onclick="addToCart('Pinera 57 (1 Botol)',400000)">+ Tambah ke Keranjang</button>
+  <button class="btn-primary" style="padding:12px 28px;font-size:0.88rem" onclick="buyNow('Pinera 57 (1 Botol)',400000)">Beli Sekarang</button>
 </div>
 
 <!-- CART OVERLAY -->
@@ -956,7 +956,7 @@ function buildProductCardHtml(p){
       <div class="price-wrap">${sale}<div class="price-now">${fmt(p.price)}</div></div>
       <div class="stock-badge">${esc(stockLabel)}</div>
       ${desc}
-      <button class="btn-primary" onclick="addToCart('${esc(p.name)}',${p.price},${JSON.stringify(String(p.id)).replace(/"/g,'&quot;')})">+ Tambah ke Keranjang</button>
+      <button class="btn-primary" onclick="buyNow('${esc(p.name)}',${p.price})">Beli Sekarang</button>
     </div>
   </article>`;
 }
@@ -968,7 +968,8 @@ function updateStickyProduct(p){
   if(label)label.textContent=p.name;
   if(price)price.textContent='Mulai '+fmt(p.price);
   if(btn){
-    btn.onclick=()=>addToCart(p.name,p.price,String(p.id));
+    btn.textContent='Beli Sekarang';
+btn.onclick=()=>buyNow(p.name,p.price);
   }
 }
 
